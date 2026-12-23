@@ -21,12 +21,12 @@ svg{width:1.25rem;height:1.25rem;display:block;flex:none}
 .wrap{width:min(calc(100% - 2 * var(--g)),1660px);margin:auto}
 header,.menuTop,.utilities,.menu,.brand,.selector,.tabs,.beat,.beat span,.btn,.footTop,.credits,.sectionTitle,.scoreIntro,.transport,.transport label,.act,.reel,.clip,.round,.booking .wrap{display:flex;align-items:center}
 header,.menuTop,.selector,.footTop,.credits,.sectionTitle,.scoreIntro,.transport,.booking .wrap{justify-content:space-between}
-header,.menuTop{padding:clamp(1.6rem,3.2vw,4rem) var(--g)}
+header,.menuTop{padding:clamp(.5rem,1.15vw,1.4rem) var(--g)}
 .home header{position:absolute;z-index:3;inset:0 0 auto;color:white}
-.brand{width:fit-content;gap:1rem}
-.brand svg{height:clamp(2.6rem,3.8vw,4.4rem);width:auto}
-.brand span,.utilities,.menu,.label,.btn,.beat,.reel,.meta,#navigation figcaption{font:600 .838rem/1.35 DM,Arial,sans-serif;letter-spacing:.095em;text-transform:uppercase}
-.brand span{font-size:clamp(.7rem,.86vw,.95rem);letter-spacing:.13em;line-height:1.5}
+.brand{--size:clamp(6.25rem,8.4vw,7.8rem);width:var(--size);flex:none;margin-left:calc(var(--size) * -.12)}
+.brand img{width:100%;height:auto;object-fit:contain}
+.footTop .brand{--size:7.8rem;margin-block:-1rem}
+.utilities,.menu,.label,.btn,.beat,.reel,.meta,#navigation figcaption{font:600 .838rem/1.35 DM,Arial,sans-serif;letter-spacing:.095em;text-transform:uppercase}
 .utilities{gap:clamp(1.5rem,3.15vw,4.25rem)}
 .utilities a,.menu{padding:.75rem 0}
 .menu{gap:1.05rem}
@@ -228,7 +228,7 @@ input,textarea,select{border-radius:0}
  .footTop{flex-wrap:wrap}
 }
 @media(max-width:800px){
- .brand{gap:.7rem}
+ header .brand,.menuTop .brand{--size:5.75rem}
  .utilities a:first-child{display:none}
  .selector .beat b{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
  .mission{display:block}
@@ -255,8 +255,6 @@ input,textarea,select{border-radius:0}
  .utilities,.menu{gap:.77rem}
  .utilities,.menu,.btn,.label,.reel{font-size:.76rem}
  .menu i{width:1.75rem}
- .brand svg{height:2.25rem}
- .brand span{font-size:.625rem;letter-spacing:.09em}
  .menuBody{margin-top:7vh}
  .menuBody nav a{font-size:9vw;line-height:1.44}
  .caption{top:55%;width:calc(100% - 2 * var(--g))}
