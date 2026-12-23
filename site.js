@@ -54,35 +54,17 @@ if(cover){
     if(Math.abs(dx)>55&&Math.abs(dx)>1.7*Math.abs(dy))select(selected+(dx>0?-1:1));
     start=null;
   },{passive:true});
-  // Both the four-bar solo and editable score use a locally synthesized tap sound.
-  const button=one('.beat'),listen=one('#listen'),tempo=one('#tempo'),notice=one('#scoreMessage');
-  let context,performanceNode,frame,action=0;
-  const pattern='HT.TH.TT',names={H:'Heel',T:'Toe','.':'Rest'};
-  const beats=[...pattern].map((tone,index)=>{
-    const beat=document.createElement('button');
-    function set(value){
-      beat.dataset.tone=value;beat.setAttribute('aria-label','Beat '+(index+1)+', '+names[value]);
-      beat.innerHTML='<i aria-hidden="true"></i>'+names[value];
-    }
-    set(tone);
-    beat.onclick=()=>{
-      stop();
-      const next={H:'T',T:'.','.':'H'}[beat.dataset.tone];
-      set(next);
-      if(next!=='.')play('sample',next);
-    };
-    beat.reset=()=>set(tone);
-    one('.notation').append(beat);
-    return beat;
-  });
+  const button=one('.beat');
+  let context,performanceNode,action=0;
+  function playbackState(playing,label=playing?'Stop rhythm':'Play rhythm'){
+    button.setAttribute('aria-label',label);
+    button.setAttribute('aria-pressed',String(playing));
+    one('b',button).textContent=label;
+  }
   function stop(){
     action++;
     if(performanceNode){performanceNode.onended=null;performanceNode.stop();performanceNode.disconnect();performanceNode=null}
-    cancelAnimationFrame(frame);
-    beats.forEach(beat=>beat.classList.remove('hit'));
-    button.setAttribute('aria-label','Play rhythm');button.setAttribute('aria-pressed','false');one('b',button).textContent='Play rhythm';
-    listen.textContent='Play eight counts';listen.setAttribute('aria-pressed','false');
-    notice.textContent='';
+    playbackState(false);
   }
   function compose(ctx,hits,step){
     const hz=ctx.sampleRate;
@@ -108,12 +90,12 @@ if(cover){
     [...hits].forEach((hit,i)=>{if(hit!=='.')strike(i,hit,hit==='s'?.43:i%6===0?1:.84)});
     return track;
   }
-  async function play(mode,sample){
+  async function play(){
     stop();
     const request=action;
-    const step=mode==='score'?60/Number(tempo.value):60/108/6;
+    const step=60/108/6;
     const solo=['H...T.H..sT.H...T.H.T.sT','H..TH...sTT.H..T..H...T.','H.sTT.H...T.H..TH.sTT.H.','T.T.H.T.T.H.sTT.H.T...sT','H'];
-    const hits=mode==='score'?beats.map(b=>b.dataset.tone).join(''):sample||solo.join('');
+    const hits=solo.join('');
     try{
       context??=new (window.AudioContext||window.webkitAudioContext)();
       await context.resume();
@@ -122,28 +104,12 @@ if(cover){
       phrase.buffer=compose(context,hits,step);
       phrase.connect(context.destination);performanceNode=phrase;
       phrase.onended=()=>{if(performanceNode===phrase)stop()};
-      const begun=context.currentTime;
-      phrase.start(begun);
-      if(mode==='solo'){
-        button.setAttribute('aria-label','Stop rhythm');button.setAttribute('aria-pressed','true');one('b',button).textContent='Stop rhythm';
-      }else if(mode==='score'){
-        listen.textContent='Stop';listen.setAttribute('aria-pressed','true');
-        function highlight(){
-          let current=Math.floor((context.currentTime-begun)/step);
-          beats.forEach((beat,i)=>beat.classList.toggle('hit',current===i));
-          if(current<8)frame=requestAnimationFrame(highlight);
-        }
-        highlight();
-      }
-    }catch{stop();if(mode==='solo')one('b',button).textContent='Audio unavailable';else notice.textContent='We couldn’t play the sound. Try again or check your browser’s audio settings.'}
+      phrase.start();
+      playbackState(true);
+    }catch{stop();playbackState(false,'Audio unavailable')}
   }
-  button.onclick=()=>button.getAttribute('aria-pressed')==='true'?stop():play('solo');
-  button.setAttribute('aria-label','Play rhythm');
-  listen.onclick=()=>listen.getAttribute('aria-pressed')==='true'?stop():play('score');
-  tempo.oninput=()=>{stop();one('output').textContent=tempo.value+' BPM'};
-  one('#resetScore').onclick=()=>{
-    stop();beats.forEach(beat=>beat.reset());tempo.value='108';one('output').textContent='108 BPM';
-  };
+  button.onclick=()=>performanceNode?stop():play();
+  playbackState(false);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
   all('[data-open],header .menu').forEach(btn=>btn.addEventListener('click',stop));
   addEventListener('pagehide',stop);

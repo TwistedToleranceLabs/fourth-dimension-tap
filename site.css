@@ -19,8 +19,8 @@ svg{width:1.25rem;height:1.25rem;display:block;flex:none}
 .skip{position:fixed;top:-100px;left:1rem;z-index:20;padding:1rem;background:white;color:black}
 .skip:focus{top:0}
 .wrap{width:min(calc(100% - 2 * var(--g)),1660px);margin:auto}
-header,.menuTop,.utilities,.menu,.brand,.selector,.tabs,.beat,.beat span,.btn,.footTop,.credits,.sectionTitle,.scoreIntro,.transport,.transport label,.act,.reel,.clip,.round,.booking .wrap{display:flex;align-items:center}
-header,.menuTop,.selector,.footTop,.credits,.sectionTitle,.scoreIntro,.transport,.booking .wrap{justify-content:space-between}
+header,.menuTop,.utilities,.menu,.brand,.selector,.tabs,.beat,.beat span,.btn,.footTop,.credits,.sectionTitle,.act,.reel,.clip,.round,.booking .wrap{display:flex;align-items:center}
+header,.menuTop,.selector,.footTop,.credits,.sectionTitle,.booking .wrap{justify-content:space-between}
 header,.menuTop{padding:clamp(.5rem,1.15vw,1.4rem) var(--g)}
 .home header{position:absolute;z-index:3;inset:0 0 auto;color:white}
 .brand{--size:clamp(6.25rem,8.4vw,7.8rem);width:var(--size);flex:none;margin-left:calc(var(--size) * -.12)}
@@ -90,24 +90,8 @@ h3{font-size:clamp(2rem,3.15vw,4rem)}
 .photography a:hover img{transform:scale(1.04)}
 .photography>div{padding-top:5vw}
 .photography>div>img{width:74%;aspect-ratio:1/1.19;margin-bottom:3.25rem}
-.photography p:not(.label),.study p,.scoreIntro>p,.split p:not(.label),.schedule>p,.production p,.bio p,dialog>p,.narrow p{font-size:clamp(1.075rem,1.32vw,1.5rem);line-height:1.54;max-width:51ch;margin:1.3rem 0}
-.score{background:var(--wine);color:#fff7ed;padding:clamp(4rem,6.5vw,9rem) 0}
-.scoreIntro>p{max-width:39ch;width:44%}
-.score .label{color:inherit;margin-bottom:1rem}
-.notation{display:grid;grid-template-columns:repeat(8,1fr);margin:4rem 0 2rem}
-.notation button{border-block:1px solid #fff6;border-right:1px solid #fff6;text-align:center;padding:1.2rem 0;position:relative}
-.notation button:first-child{border-left:1px solid #fff6}
-.notation button:hover{background:#ffffff14}
-.notation .hit{background:var(--paper);color:var(--wine)}
-.notation i{display:block;width:clamp(1rem,2.4vw,2.5rem);aspect-ratio:1;transform:rotate(-22deg);margin:.8rem auto 1.5rem;background:currentColor;border-radius:60% 60% 40% 40%}
-.notation [data-tone=T] i{transform:rotate(22deg);border-radius:65% 65% 40% 40%;border:2px solid currentColor;background:transparent}
-.notation [data-tone="."] i{background:currentColor;transform:scale(.7,.065);border-radius:0}
-.transport{gap:2rem}
-.transport label{gap:1rem}
-.transport input{accent-color:#fff;width:14vw;padding:0;appearance:auto}
-.transport .underline:hover{color:#edd0c8}
-#scoreMessage:empty{display:none}
-.study{padding-block:var(--gap);grid-template-columns:1fr 40%;gap:2rem 7vw;align-items:end}
+.photography p:not(.label),.study p,.split p:not(.label),.schedule>p,.production p,.bio p,dialog>p,.narrow p{font-size:clamp(1.075rem,1.32vw,1.5rem);line-height:1.54;max-width:51ch;margin:1.3rem 0}
+.study{padding-bottom:var(--gap);grid-template-columns:1fr 40%;gap:2rem 7vw;align-items:end}
 .study h2{align-self:start;font-size:clamp(4rem,8vw,10rem)}
 .study em{display:block;margin-left:.93em}
 .study>div{max-width:25rem}
@@ -280,14 +264,6 @@ input,textarea,select{border-radius:0}
  .study em{margin:0;display:inline}
  .study img{margin-top:2rem;aspect-ratio:1.15;object-position:center 65%}
  .study .btn{margin-top:.3rem}
- .scoreIntro{display:block}
- .scoreIntro>p{width:auto}
- .notation{margin:1.8rem 0 1.25rem}
- .notation button{padding:1rem 0;font-size:.8rem}
- .notation i{margin:0 auto .8rem}
- .transport{display:grid;grid-template-columns:1fr auto;gap:1.6rem}
- .transport label{grid-area:2/1/3/3}
- .transport input{flex:1}
  .footTop,.credits{display:grid;gap:1.8rem}
  .credits{gap:.5rem}
  .footTop{padding-bottom:3rem}
@@ -323,8 +299,6 @@ input,textarea,select{border-radius:0}
  html{scroll-behavior:auto}
  *,*::before,*::after{animation:none!important;transition:none!important}
 }
-.transport label{flex-direction:row}
-.transport input{border:0}
 dialog .round:hover{color:white}
 .slide:after{background:linear-gradient(180deg,#11101455,transparent 27%,#0a070b14 65%,#0b080cd6),linear-gradient(90deg,#100d1280,#100d1265 45%,#23181b07 74%)}
 .caption{text-shadow:0 2px 16px #0003}
@@ -354,7 +328,6 @@ dialog .round:hover{color:white}
  .slide:after{background:linear-gradient(#08060980,transparent 23%,#100a1177 44%,#110d1275 62%,#070308da)}
  .caption h1,.caption h2{font-size:min(10.25vw,10vh)}
  .caption em{margin-left:.72em}
- .transport input{height:2.75rem}
 }
 @media(min-width:651px) and (max-aspect-ratio:1/1){
  .caption h1,.caption h2{font-size:9vw}
@@ -369,6 +342,5 @@ dialog .round:hover{color:white}
 }
 @media(max-width:650px){
  .cover .slide:after{background:linear-gradient(#08060991,transparent 23%,#100a1179 44%,#110d128a 62%,#070308de)}
- .score .transport label{gap:.65rem}
  .beat{min-height:44px}
 }
