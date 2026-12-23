@@ -81,6 +81,8 @@ h3{font-size:clamp(2rem,3.15vw,4rem)}
 .mission,.photography,.study,.split,.menuBody{display:grid}
 .mission{padding-block:var(--gap);grid-template-columns:27% 1fr;align-items:baseline}
 .mission p{font-size:clamp(2.4rem,4.25vw,5.5rem);line-height:1.15;max-width:25ch;text-wrap:pretty}
+/* Tuck the e beneath the opening W in Bodoni. */
+.mission p::first-letter{margin-right:-.105em}
 .mission em,.study em,.label,.exhibition em,.intro em,.section h2 em,.contact em{color:var(--wine)}
 .mission .btn,.study .btn{margin-top:2rem}
 .sectionTitle{border-top:1px solid var(--rule);padding:2.6rem 0 3.4rem}
