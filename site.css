@@ -346,3 +346,4 @@ dialog .round:hover{color:white}
  .cover .slide:after{background:linear-gradient(#08060991,transparent 23%,#100a1179 44%,#110d128a 62%,#070308de)}
  .beat{min-height:44px}
 }
+:where(a[data-mail]){text-decoration:underline}

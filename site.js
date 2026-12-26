@@ -153,11 +153,12 @@ if(form){
     }
     lines.push('',person.value.trim(),email.value.trim());
     const body=lines.join('\r\n');
-    draft.value='To: '+form.action.slice(7)+'\nSubject: '+subject+'\n\n'+body;
+    draft.value='To: fourthdimensiontapco@gmail.com'+'\nSubject: '+subject+'\n\n'+body;
     return form.action+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
   }
   form.onsubmit=e=>{
     e.preventDefault();
+    status.textContent='This form opens at launch.';return;                 // preview: nothing may send a message yet
     const url=build();if(!url)return;
     status.textContent='Send the draft from your email app. If it didn’t open, use “Copy message” and paste it into a new email.';
     location.href=url;
